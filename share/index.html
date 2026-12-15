@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- Links are only reachable by whoever has them: keep them out of search engines. -->
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Atelier</title>
+<link rel="icon" href="../icon.png">
+<style>
+:root{--bg:#fbf8f3;--fg:#1b1626;--dim:#6b6478;--accent:#7b4bd6;--card:#fff;--line:#e8e2d8}
+@media (prefers-color-scheme:dark){:root{--bg:#0d0b1e;--fg:#f2f0f7;--dim:#a39cb5;--accent:#b79cff;--card:#17142b;--line:#2a2541}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+main{max-width:720px;margin:0 auto;padding:28px 20px 64px}
+nav{display:flex;align-items:center;gap:10px;margin-bottom:22px;font-size:15px}
+nav img{width:32px;height:32px;border-radius:8px}
+nav a{color:var(--fg);text-decoration:none;font-weight:600}
+a{color:var(--accent)}
+.dim{color:var(--dim)}
+figure{margin:0 0 18px;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;justify-content:center}
+figure img{display:block;max-width:100%;max-height:72vh;height:auto}
+h1{font-size:26px;line-height:1.25;margin:0 0 4px;word-wrap:break-word}
+.meta{font-size:15px;margin:0 0 20px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:11px 18px;border-radius:12px;font-weight:600;font-size:16px;text-decoration:none;border:1px solid var(--accent);color:var(--accent);background:transparent}
+.btn.primary{background:var(--accent);color:#fff}
+@media (prefers-color-scheme:dark){.btn.primary{color:#0d0b1e}}
+@media (max-width:480px){.btn{flex:1 1 100%}}
+.note{font-size:14px}
+.box{padding:28px 22px;background:var(--card);border:1px solid var(--line);border-radius:16px;text-align:center}
+footer{margin-top:36px;font-size:14px}
+footer a{margin-right:14px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <nav><img src="../icon.png" alt=""><a href="../">Atelier</a></nav>
+
+  <div id="loading" class="box dim" data-t="loading">Loading…</div>
+
+  <div id="message" class="box" hidden>
+    <p id="message-text"></p>
+    <p><a class="btn" id="store-alt" data-t="getApp" href="#">Get Atelier on the App Store</a></p>
+  </div>
+
+  <article id="item" hidden>
+    <figure id="figure"><img id="image" alt=""></figure>
+    <h1 id="title"></h1>
+    <p class="meta dim" id="meta"></p>
+    <div class="actions">
+      <a class="btn primary" id="open" data-t="open" href="#">Open in Atelier</a>
+      <a class="btn" id="download" data-t="download" href="#" rel="noopener">Download</a>
+    </div>
+    <p class="note dim"><span data-t="noApp">Don’t have Atelier?</span> <a id="store" data-t="getApp" href="#">Get it on the App Store</a> <span data-t="ipad">(iPad).</span></p>
+    <p class="note dim"><span data-t="shared">Shared with an Atelier link. Only people who have the link can see it.</span>
+      <a id="report" data-t="report" href="#">Report</a></p>
+  </article>
+
+  <footer class="dim">
+    <a href="../privacy.html" id="privacy" data-t="privacy">Privacy</a><a href="../support.html" id="support" data-t="support">Support</a>
+  </footer>
+</main>
+<script src="share.js"></script>
+<script src="https://cdn.apple-cloudkit.com/ck/2/cloudkit.js" async></script>
+</body>
+</html>
